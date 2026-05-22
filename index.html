@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixantra — Digital Marketing Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--blue:#0f78ed;
+--blue-dark:#0a5db8;
+--blue-light:#3d96f5;
+--black:#0a0a0a;
+--dark:#111111;
+--dark2:#1a1a1a;
+--dark3:#222222;
+--offwhite:#f7f5f0;
+--white:#ffffff;
+--gray:#888888;
+--gray-light:#d4d4d4;
+--border:#e8e4dc;
+--border-dark:#2a2a2a;
+--text-dark:#1a1a1a;
+--text-muted:#666666;
+--radius:14px;
+--radius-lg:22px;
+--radius-xl:32px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--offwhite);color:var(--text-dark);overflow-x:hidden;cursor:none}
+
+/* Custom Cursor */
+#cursor{position:fixed;width:12px;height:12px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:99999;transition:transform 0.15s ease,background 0.2s ease;transform:translate(-50%,-50%)}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--blue);border-radius:50%;pointer-events:none;z-index:99998;transition:transform 0.08s ease,width 0.2s ease,height 0.2s ease,opacity 0.2s ease;transform:translate(-50%,-50%)}
+body:hover #cursor{opacity:1}
+
+/* NAV */
+nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:1000;width:calc(100% - 40px);max-width:1200px}
+.nav-inner{background:var(--black);border-radius:100px;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;border:1px solid #2a2a2a;backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);letter-spacing:-0.5px;text-decoration:none}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;font-weight:500;padding:8px 16px;border-radius:100px;transition:all 0.2s ease;letter-spacing:0.2px}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(255,255,255,0.08)}
+.nav-cta{background:var(--blue);color:var(--white);text-decoration:none;font-size:0.85rem;font-weight:600;padding:10px 22px;border-radius:100px;transition:all 0.2s ease;letter-spacing:0.3px;display:flex;align-items:center;gap:8px}
+.nav-cta:hover{background:var(--blue-light);transform:scale(1.02)}
+.nav-cta svg{width:14px;height:14px}
+.nav-hamburger{display:none;background:none;border:none;cursor:none;flex-direction:column;gap:4px}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:all 0.3s ease}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ====== HOME PAGE ====== */
+/* Hero */
+.hero{min-height:100vh;background:var(--blue);position:relative;overflow:hidden;display:flex;align-items:center;padding-top:100px}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:60px 60px;opacity:0.5}
+.hero-blob{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 70%);border-radius:50%;top:-100px;right:-100px;animation:pulse 6s ease-in-out infinite}
+.hero-blob2{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(0,0,0,0.2) 0%,transparent 70%);border-radius:50%;bottom:-100px;left:-50px;animation:pulse 8s ease-in-out infinite 2s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 40px 80px;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.25);padding:8px 18px;border-radius:100px;margin-bottom:32px}
+.hero-badge-dot{width:8px;height:8px;background:#00ff88;border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-badge span{font-size:0.8rem;font-weight:500;color:rgba(255,255,255,0.9);letter-spacing:0.5px;text-transform:uppercase}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:800;color:var(--white);line-height:1.05;letter-spacing:-2px;margin-bottom:28px;max-width:900px}
+.hero-title .line{overflow:hidden;display:block}
+.hero-title em{font-style:normal;position:relative;display:inline-block}
+.hero-title em::after{content:'';position:absolute;bottom:4px;left:0;width:100%;height:4px;background:rgba(255,255,255,0.4);border-radius:2px}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,0.75);max-width:520px;line-height:1.7;margin-bottom:48px;font-weight:400}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.btn-white{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--blue);font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;padding:16px 32px;border-radius:100px;text-decoration:none;transition:all 0.25s ease;letter-spacing:0.2px;border:none;cursor:none}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,0,0,0.2)}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;padding:16px 32px;border-radius:100px;text-decoration:none;border:1.5px solid rgba(255,255,255,0.4);transition:all 0.25s ease;cursor:none}
+.btn-outline:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.7)}
+.hero-stats{display:flex;gap:48px;margin-top:72px;padding-top:48px;border-top:1px solid rgba(255,255,255,0.15)}
+.hero-stat-num{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--white);line-height:1}
+.hero-stat-num span{font-size:1.5rem}
+.hero-stat-label{font-size:0.82rem;color:rgba(255,255,255,0.6);margin-top:6px;text-transform:uppercase;letter-spacing:0.8px}
+
+/* Hero scroll wave */
+.hero-wave{position:absolute;bottom:-1px;left:0;width:100%;line-height:0}
+.hero-wave svg{display:block;width:100%;height:80px}
+
+/* Marquee */
+.marquee-section{background:var(--black);padding:24px 0;overflow:hidden;border-top:1px solid var(--border-dark);border-bottom:1px solid var(--border-dark)}
+.marquee-track{display:flex;gap:0;animation:marquee 30s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:16px;padding:0 40px;white-space:nowrap;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.4)}
+.marquee-dot{width:6px;height:6px;background:var(--blue);border-radius:50%;flex-shrink:0}
+
+/* Sections */
+.section{padding:100px 40px;max-width:1200px;margin:0 auto}
+.section-full{padding:100px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--blue);margin-bottom:20px}
+.section-label::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:1px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--text-dark);line-height:1.1;letter-spacing:-1px;max-width:640px}
+.section-title.white{color:var(--white)}
+.section-title.center{max-width:700px;margin:0 auto;text-align:center}
+.section-desc{font-size:1rem;color:var(--text-muted);line-height:1.75;max-width:500px;margin-top:16px}
+.section-desc.center{text-align:center;margin:16px auto 0}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;transition:all 0.35s ease;position:relative;overflow:hidden;cursor:none}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%);opacity:0;transition:opacity 0.35s ease;z-index:0}
+.service-card:hover::before{opacity:1}
+.service-card:hover .service-icon,.service-card:hover .service-name,.service-card:hover .service-desc,.service-card:hover .service-link{color:var(--white)}
+.service-card:hover .service-icon-wrap{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.2)}
+.service-card:hover{transform:translateY(-4px);border-color:transparent;box-shadow:0 30px 60px rgba(15,120,237,0.3)}
+.service-card>*{position:relative;z-index:1}
+.service-icon-wrap{width:56px;height:56px;background:var(--offwhite);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;transition:all 0.35s ease}
+.service-icon{font-size:1.5rem;transition:color 0.35s ease}
+.service-num{position:absolute;top:28px;right:28px;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;color:var(--gray-light);letter-spacing:1px;transition:color 0.35s ease;z-index:1}
+.service-name{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--text-dark);margin-bottom:14px;transition:color 0.35s ease}
+.service-desc{font-size:0.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:28px;transition:color 0.35s ease}
+.service-link{display:inline-flex;align-items:center;gap:8px;font-size:0.85rem;font-weight:600;color:var(--blue);text-decoration:none;transition:color 0.35s ease}
+.service-link svg{width:16px;height:16px;transition:transform 0.2s ease}
+.service-card:hover .service-link svg{transform:translate(3px,-3px)}
+
+/* Dark section */
+.dark-section{background:var(--dark);padding:100px 0}
+.dark-section .section{color:var(--white)}
+
+/* Stats row */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border-dark);border:1px solid var(--border-dark);border-radius:var(--radius-lg);overflow:hidden;margin-top:60px}
+.stat-item{background:var(--dark2);padding:48px 40px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--white);line-height:1}
+.stat-unit{color:var(--blue);font-size:2rem}
+.stat-label{font-size:0.82rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray);margin-top:12px}
+
+/* Case Studies */
+.cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+.case-card{background:var(--dark2);border:1px solid var(--border-dark);border-radius:var(--radius-lg);overflow:hidden;transition:all 0.35s ease;cursor:none;text-decoration:none;display:block}
+.case-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 20px 50px rgba(15,120,237,0.2)}
+.case-img{height:260px;overflow:hidden;position:relative}
+.case-img-inner{width:100%;height:100%;background:var(--dark3);display:flex;align-items:center;justify-content:center;transition:transform 0.5s ease}
+.case-card:hover .case-img-inner{transform:scale(1.05)}
+.case-img-label{position:absolute;top:20px;left:20px;background:var(--blue);color:var(--white);font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:100px}
+.case-body{padding:32px}
+.case-client{font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:600;margin-bottom:10px}
+.case-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:12px;line-height:1.3}
+.case-desc{font-size:0.88rem;color:var(--gray);line-height:1.65;margin-bottom:24px}
+.case-link{display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;color:var(--blue);letter-spacing:0.5px;text-transform:uppercase}
+.case-link svg{width:14px;height:14px}
+
+/* Why choose */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px}
+.why-features{display:flex;flex-direction:column;gap:28px}
+.why-feat{display:flex;gap:20px;padding:28px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);transition:all 0.3s ease;cursor:none}
+.why-feat:hover{border-color:var(--blue);box-shadow:0 8px 30px rgba(15,120,237,0.1)}
+.why-feat-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem;color:var(--white)}
+.why-feat-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text-dark);margin-bottom:8px}
+.why-feat-desc{font-size:0.88rem;color:var(--text-muted);line-height:1.65}
+.why-visual{background:var(--dark);border-radius:var(--radius-xl);padding:48px;position:relative;overflow:hidden}
+.why-visual-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(15,120,237,0.2) 0%,transparent 70%)}
+.why-visual-content{position:relative;z-index:1}
+.why-metric{margin-bottom:32px}
+.why-metric:last-child{margin-bottom:0}
+.why-metric-label{font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray);margin-bottom:10px;font-weight:600}
+.why-metric-bar{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+.why-metric-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-light));border-radius:3px;transition:width 1.5s ease}
+.why-metric-val{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--white);margin-top:8px}
+
+/* Testimonials */
+.testimonials{padding:100px 0;background:var(--offwhite);overflow:hidden}
+.testimonials-track{display:flex;gap:24px;padding:20px 0;animation:scroll-left 25s linear infinite}
+.testimonials-track:hover{animation-play-state:paused}
+@keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.testimonial-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;min-width:380px;flex-shrink:0}
+.testimonial-quote{font-size:1.4rem;color:var(--blue);margin-bottom:16px;font-family:'Syne',sans-serif}
+.testimonial-text{font-size:0.92rem;color:var(--text-muted);line-height:1.75;margin-bottom:28px}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--white);flex-shrink:0}
+.testimonial-name{font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;color:var(--text-dark)}
+.testimonial-role{font-size:0.78rem;color:var(--text-muted);margin-top:3px}
+.stars{color:#f5a623;font-size:0.78rem;letter-spacing:2px;margin-bottom:20px}
+
+/* CTA */
+.cta-section{background:var(--black);padding:100px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(15,120,237,0.15) 0%,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.cta-label{display:inline-flex;align-items:center;gap:8px;background:rgba(15,120,237,0.15);border:1px solid rgba(15,120,237,0.3);padding:8px 18px;border-radius:100px;margin-bottom:24px}
+.cta-label span{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue)}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;color:var(--white);letter-spacing:-1.5px;line-height:1.1;margin-bottom:24px;position:relative}
+.cta-sub{font-size:1.05rem;color:var(--gray);max-width:480px;margin:0 auto 48px;line-height:1.7}
+.cta-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;position:relative}
+
+/* Footer */
+footer{background:var(--black);border-top:1px solid var(--border-dark);padding:80px 40px 40px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid var(--border-dark)}
+.footer-brand .nav-logo{font-size:1.5rem;display:block;margin-bottom:16px}
+.footer-desc{font-size:0.88rem;color:var(--gray);line-height:1.7;max-width:280px}
+.footer-col-title{font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--white);margin-bottom:24px}
+.footer-links{display:flex;flex-direction:column;gap:12px}
+.footer-links a{font-size:0.88rem;color:var(--gray);text-decoration:none;transition:color 0.2s ease;cursor:none}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:40px}
+.footer-copy{font-size:0.82rem;color:var(--gray)}
+.footer-copy span{color:var(--blue)}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:38px;height:38px;border:1px solid var(--border-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gray);text-decoration:none;font-size:0.82rem;font-weight:700;transition:all 0.2s ease;cursor:none}
+.social-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ====== ABOUT PAGE ====== */
+.page-hero{padding:160px 40px 100px;background:var(--offwhite);position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:0;right:0;width:500px;height:100%;background:linear-gradient(135deg,transparent,rgba(15,120,237,0.05));clip-path:polygon(30% 0,100% 0,100% 100%,0 100%)}
+.page-hero-inner{max-width:1200px;margin:0 auto;position:relative}
+.page-hero-label{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--blue);margin-bottom:24px}
+.page-hero-label::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:1px}
+.page-hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;color:var(--text-dark);letter-spacing:-1.5px;line-height:1.05;max-width:800px}
+.page-hero-sub{font-size:1.05rem;color:var(--text-muted);max-width:520px;line-height:1.75;margin-top:24px}
+
+/* About grid */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-stack{position:relative;height:500px}
+.about-img-main{width:80%;height:380px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:var(--radius-xl);position:absolute;bottom:0;left:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.about-img-accent{width:55%;height:240px;background:var(--dark);border:3px solid var(--offwhite);border-radius:var(--radius-lg);position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:center}
+.about-float-badge{position:absolute;bottom:40px;right:-20px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;box-shadow:0 20px 40px rgba(0,0,0,0.08)}
+.about-float-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--blue);line-height:1}
+.about-float-text{font-size:0.78rem;color:var(--text-muted);margin-top:4px;font-weight:500}
+.about-content .section-title{margin-bottom:24px}
+.about-list{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.about-list-item{display:flex;align-items:flex-start;gap:16px}
+.about-list-dot{width:24px;height:24px;background:rgba(15,120,237,0.1);border:1.5px solid var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.about-list-dot svg{width:12px;height:12px;color:var(--blue)}
+.about-list-text{font-size:0.92rem;color:var(--text-muted);line-height:1.7}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
+.team-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;text-align:center;transition:all 0.3s ease;cursor:none}
+.team-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 20px 40px rgba(15,120,237,0.1)}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-dark));margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--white)}
+.team-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text-dark);margin-bottom:6px}
+.team-role{font-size:0.82rem;color:var(--blue);font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px}
+.team-bio{font-size:0.83rem;color:var(--text-muted);line-height:1.6}
+
+/* ====== PRICING PAGE ====== */
+.pricing-toggle{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px;margin-bottom:60px}
+.toggle-label{font-size:0.9rem;font-weight:600;color:var(--text-muted)}
+.toggle-label.active{color:var(--text-dark)}
+.toggle-track{width:52px;height:28px;background:var(--blue);border-radius:100px;position:relative;cursor:none;transition:background 0.3s ease}
+.toggle-thumb{width:22px;height:22px;background:var(--white);border-radius:50%;position:absolute;top:3px;left:3px;transition:transform 0.3s ease;box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+.toggle-track.yearly .toggle-thumb{transform:translateX(24px)}
+.save-badge{background:rgba(15,120,237,0.1);border:1px solid rgba(15,120,237,0.2);color:var(--blue);font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:0.5px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pricing-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:48px 40px;position:relative;transition:all 0.3s ease}
+.pricing-card.featured{background:var(--black);border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 30px 60px rgba(15,120,237,0.2)}
+.pricing-popular{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--blue);color:var(--white);font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 20px;border-radius:100px;white-space:nowrap}
+.pricing-plan{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue);margin-bottom:16px}
+.pricing-price{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:var(--text-dark);line-height:1;margin-bottom:8px}
+.pricing-card.featured .pricing-price{color:var(--white)}
+.pricing-price sup{font-size:1.5rem;vertical-align:top;margin-top:12px;display:inline-block}
+.pricing-price sub{font-size:1rem;font-weight:400;color:var(--text-muted)}
+.pricing-card.featured .pricing-price sub{color:var(--gray)}
+.pricing-desc{font-size:0.88rem;color:var(--text-muted);line-height:1.6;margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--border)}
+.pricing-card.featured .pricing-desc{color:var(--gray);border-color:var(--border-dark)}
+.pricing-features{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.pricing-feature{display:flex;align-items:center;gap:12px;font-size:0.88rem;color:var(--text-dark)}
+.pricing-card.featured .pricing-feature{color:rgba(255,255,255,0.8)}
+.pricing-check{width:20px;height:20px;background:rgba(15,120,237,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pricing-card.featured .pricing-check{background:rgba(15,120,237,0.2)}
+.pricing-check svg{width:10px;height:10px;color:var(--blue)}
+.btn-pricing{display:block;text-align:center;padding:16px;border-radius:100px;font-size:0.9rem;font-weight:700;text-decoration:none;letter-spacing:0.3px;transition:all 0.25s ease;cursor:none;border:none;font-family:'DM Sans',sans-serif}
+.btn-pricing-outline{border:1.5px solid var(--border);color:var(--text-dark);background:transparent}
+.btn-pricing-outline:hover{border-color:var(--blue);color:var(--blue)}
+.btn-pricing-solid{background:var(--blue);color:var(--white)}
+.btn-pricing-solid:hover{background:var(--blue-light);transform:scale(1.02)}
+.pricing-comparison{margin-top:80px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden}
+.comparison-table{width:100%;border-collapse:collapse}
+.comparison-table th{padding:20px 28px;text-align:left;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;background:var(--offwhite);border-bottom:1px solid var(--border)}
+.comparison-table th:first-child{color:var(--text-dark)}
+.comparison-table th:not(:first-child){text-align:center;color:var(--blue)}
+.comparison-table td{padding:16px 28px;border-bottom:1px solid var(--border);font-size:0.88rem;color:var(--text-muted)}
+.comparison-table td:not(:first-child){text-align:center}
+.comparison-table tr:last-child td{border-bottom:none}
+.comparison-table tr:hover td{background:var(--offwhite)}
+.check-yes{color:var(--blue);font-weight:700}
+.check-no{color:var(--gray-light)}
+
+/* ====== SERVICES PAGE ====== */
+.services-full{display:grid;grid-template-columns:1fr;gap:0}
+.service-full-row{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:80px 40px;max-width:1200px;margin:0 auto}
+.service-full-row:nth-child(even){direction:rtl}
+.service-full-row:nth-child(even)>*{direction:ltr}
+.service-full-row:nth-child(even){background:none}
+.service-divider{height:1px;background:var(--border);max-width:1200px;margin:0 auto}
+.service-visual{background:var(--black);border-radius:var(--radius-xl);height:380px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.service-visual-icon{font-size:5rem;opacity:0.15;position:absolute}
+.service-visual-badge{background:var(--blue);color:var(--white);font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 18px;border-radius:100px;position:relative;z-index:1}
+.service-content .section-label{margin-bottom:16px}
+.service-content .section-title{font-size:2.2rem;margin-bottom:20px}
+.service-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.service-tag{background:rgba(15,120,237,0.08);border:1px solid rgba(15,120,237,0.2);color:var(--blue);font-size:0.78rem;font-weight:600;padding:6px 14px;border-radius:100px;letter-spacing:0.3px}
+
+/* ====== CASE STUDY PAGE ====== */
+.case-hero{padding:160px 40px 80px;background:var(--dark);position:relative;overflow:hidden}
+.case-hero-inner{max-width:1200px;margin:0 auto}
+.case-hero-title{font-family:'Syne',sans-serif;font-size:clamp(3rem,6vw,5rem);font-weight:800;color:var(--white);letter-spacing:-2px;line-height:1.05;max-width:900px;margin-bottom:32px}
+.case-filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:60px}
+.case-filter{background:rgba(255,255,255,0.05);border:1px solid var(--border-dark);color:rgba(255,255,255,0.5);font-size:0.82rem;font-weight:600;padding:8px 20px;border-radius:100px;cursor:none;transition:all 0.2s ease;letter-spacing:0.5px}
+.case-filter.active,.case-filter:hover{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.cases-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.case-visual-placeholder{width:100%;height:220px;background:linear-gradient(135deg,var(--dark3) 0%,var(--dark2) 100%);display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:0.3}
+
+/* ====== WHY US PAGE ====== */
+.why-hero-dark{background:var(--dark);padding:160px 40px 80px}
+.why-hero-dark .page-hero-title{color:var(--white)}
+.why-hero-dark .page-hero-sub{color:var(--gray)}
+.process-section{padding:100px 40px;max-width:1200px;margin:0 auto}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:60px}
+.process-steps::before{content:'';position:absolute;top:32px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,var(--border),var(--blue),var(--border));z-index:0}
+.process-step{text-align:center;padding:0 20px;position:relative;z-index:1}
+.process-step-num{width:64px;height:64px;background:var(--white);border:2px solid var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--blue);margin:0 auto 24px}
+.process-step-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text-dark);margin-bottom:10px}
+.process-step-desc{font-size:0.85rem;color:var(--text-muted);line-height:1.6}
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.result-card{background:var(--dark);border-radius:var(--radius-lg);padding:40px;position:relative;overflow:hidden}
+.result-card::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--blue)}
+.result-num{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--blue);line-height:1;margin-bottom:12px}
+.result-label{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:10px}
+.result-desc{font-size:0.85rem;color:var(--gray);line-height:1.65}
+
+/* ====== CONTACT PAGE ====== */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:32px}
+.contact-detail{display:flex;gap:20px;align-items:flex-start}
+.contact-detail-icon{width:48px;height:48px;background:rgba(15,120,237,0.1);border:1px solid rgba(15,120,237,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;color:var(--blue)}
+.contact-detail-label{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:6px}
+.contact-detail-val{font-size:0.95rem;font-weight:600;color:var(--text-dark)}
+.contact-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:48px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.form-group:last-child{margin-bottom:0}
+.form-label{font-size:0.82rem;font-weight:600;color:var(--text-dark);letter-spacing:0.3px}
+.form-input,.form-textarea,.form-select{width:100%;padding:14px 18px;border:1px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);background:var(--offwhite);transition:all 0.2s ease;outline:none;appearance:none}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--blue);background:var(--white);box-shadow:0 0 0 3px rgba(15,120,237,0.1)}
+.form-textarea{resize:vertical;min-height:140px;line-height:1.6}
+.btn-submit{width:100%;padding:18px;background:var(--blue);color:var(--white);border:none;border-radius:100px;font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.5px;cursor:none;transition:all 0.25s ease;margin-top:8px}
+.btn-submit:hover{background:var(--blue-light);transform:translateY(-2px);box-shadow:0 15px 30px rgba(15,120,237,0.3)}
+
+/* Misc shared */
+.text-blue{color:var(--blue)}
+.divider{height:1px;background:var(--border);margin:0}
+.divider-dark{height:1px;background:var(--border-dark);margin:0}
+.mt-60{margin-top:60px}
+.btn-blue{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;padding:16px 32px;border-radius:100px;text-decoration:none;transition:all 0.25s ease;border:none;cursor:none}
+.btn-blue:hover{background:var(--blue-light);transform:translateY(-2px);box-shadow:0 15px 30px rgba(15,120,237,0.3)}
+.btn-dark-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:rgba(255,255,255,0.7);font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;padding:16px 32px;border-radius:100px;text-decoration:none;border:1.5px solid rgba(255,255,255,0.2);transition:all 0.25s ease;cursor:none}
+.btn-dark-outline:hover{border-color:rgba(255,255,255,0.5);color:var(--white)}
+.reveal{opacity:0;transform:translateY(30px)}
+
+/* Scroll progress */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:9999;transition:width 0.1s ease}
+
+/* Mobile */
+@media(max-width:900px){
+  .services-grid,.cases-grid,.cases-grid-3,.pricing-grid,.team-grid,.stats-row,.process-steps,.results-grid,.why-grid,.about-grid,.contact-grid,.footer-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap;gap:28px}
+  .hero-content{padding:0 24px 60px}
+  .section,.page-hero,.service-full-row,.contact-grid,.process-section{padding-left:24px;padding-right:24px}
+  .service-full-row{direction:ltr!important}
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  .stats-row{border-radius:var(--radius-lg)}
+  .stats-row{gap:0}
+  .footer-top{gap:40px}
+  .comparison-table{font-size:0.78rem}
+  .comparison-table th,.comparison-table td{padding:12px 14px}
+}
+@media(max-width:600px){
+  .hero-title{font-size:2.4rem;letter-spacing:-1px}
+  .process-steps::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="navigate('home');return false">Pix<span>antra</span></a>
+    <div class="nav-links">
+      <a href="#" onclick="navigate('home');return false" class="active" data-page="home">Home</a>
+      <a href="#" onclick="navigate('about');return false" data-page="about">About</a>
+      <a href="#" onclick="navigate('services');return false" data-page="services">Services</a>
+      <a href="#" onclick="navigate('why');return false" data-page="why">Why Us</a>
+      <a href="#" onclick="navigate('case-study');return false" data-page="case-study">Case Studies</a>
+      <a href="#" onclick="navigate('pricing');return false" data-page="pricing">Pricing</a>
+      <a href="#" onclick="navigate('contact');return false" data-page="contact">Contact</a>
+    </div>
+    <a href="#" class="nav-cta" onclick="navigate('contact');return false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Book a Call
+    </a>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" style="display:none;position:fixed;inset:0;background:var(--black);z-index:999;padding:100px 40px 40px;flex-direction:column;gap:16px">
+  <a href="#" onclick="navigate('home');closeMobileMenu();return false" style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--white);text-decoration:none">Home</a>
+  <a href="#" onclick="navigate('about');closeMobileMenu();return false" style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(255,255,255,0.4);text-decoration:none">About</a>
+  <a href="#" onclick="navigate('services');closeMobileMenu();return false" style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(255,255,255,0.4);text-decoration:none">Services</a>
+  <a href="#" onclick="navigate('why');closeMobileMenu();return false" style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(255,255,255,0.4);text-decoration:none">Why Us</a>
+  <a href="#" onclick="navigate('case-study');closeMobileMenu();return false" style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(255,255,255,0.4);text-decoration:none">Case Studies</a>
+  <a href="#" onclick="navigate('pricing');closeMobileMenu();return false" style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(255,255,255,0.4);text-decoration:none">Pricing</a>
+  <a href="#" onclick="navigate('contact');closeMobileMenu();return false" style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(255,255,255,0.4);text-decoration:none">Contact</a>
+</div>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-blob"></div>
+    <div class="hero-blob2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span>Performance-Driven Digital Agency</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="line">Marketing That</span>
+        <span class="line"><em>Drives Results</em></span>
+        <span class="line">& Growth</span>
+      </h1>
+      <p class="hero-sub">We craft data-driven marketing strategies that transform brands, captivate audiences, and deliver measurable ROI for businesses that want to lead.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-white" onclick="navigate('contact');return false">
+          Start Your Project
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn-outline" onclick="navigate('case-study');return false">View Case Studies</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num"><span id="stat1">0</span>+</div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span id="stat2">0</span>%</div>
+          <div class="hero-stat-label">Client Satisfaction</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span id="stat3">0</span>+</div>
+          <div class="hero-stat-label">Projects Done</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span id="stat4">0</span>+</div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f7f5f0"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marquee-track">
+      <div class="marquee-item"><span class="marquee-dot"></span>SEO Marketing</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Brand Strategy</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Content Creation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Paid Advertising</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Social Media</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Email Marketing</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Analytics & CRO</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Web Design</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>SEO Marketing</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Brand Strategy</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Content Creation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Paid Advertising</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Social Media</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Email Marketing</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Analytics & CRO</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Web Design</div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <div class="section reveal" id="home-services">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:0">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Service Expertise<br>Built for Growth</h2>
+      </div>
+      <a href="#" class="btn-blue" onclick="navigate('services');return false">All Services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon-wrap"><div class="service-icon">📈</div></div>
+        <div class="service-name">SEO Marketing</div>
+        <div class="service-desc">Dominate search rankings with technical SEO, content strategy, and authoritative link building that drives organic traffic.</div>
+        <a href="#" class="service-link" onclick="navigate('services');return false">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-icon-wrap"><div class="service-icon">🎯</div></div>
+        <div class="service-name">Paid Advertising</div>
+        <div class="service-desc">Precision-targeted PPC campaigns across Google, Meta, and LinkedIn that maximize ROI and lower acquisition costs.</div>
+        <a href="#" class="service-link" onclick="navigate('services');return false">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-icon-wrap"><div class="service-icon">✍️</div></div>
+        <div class="service-name">Content Strategy</div>
+        <div class="service-desc">Compelling narratives and content ecosystems that engage your audience and convert readers into loyal customers.</div>
+        <a href="#" class="service-link" onclick="navigate('services');return false">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon-wrap"><div class="service-icon">📱</div></div>
+        <div class="service-name">Social Media</div>
+        <div class="service-desc">Build thriving communities and amplify your brand voice with data-backed social media management and growth strategies.</div>
+        <a href="#" class="service-link" onclick="navigate('services');return false">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <div class="service-icon-wrap"><div class="service-icon">✉️</div></div>
+        <div class="service-name">Email Marketing</div>
+        <div class="service-desc">Personalized email campaigns and automated flows that nurture leads, drive retention, and maximize customer lifetime value.</div>
+        <a href="#" class="service-link" onclick="navigate('services');return false">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <div class="service-icon-wrap"><div class="service-icon">🎨</div></div>
+        <div class="service-name">Brand Identity</div>
+        <div class="service-desc">Strategic brand positioning, visual identity design, and messaging frameworks that make your brand unforgettable.</div>
+        <a href="#" class="service-link" onclick="navigate('services');return false">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark Stats Section -->
+  <div class="dark-section">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div style="text-align:center">
+        <div class="section-label" style="justify-content:center">Our Numbers</div>
+        <h2 class="section-title white center">Yearly Growth That<br>Speaks for Itself</h2>
+        <p class="section-desc center" style="color:rgba(255,255,255,0.5)">Every metric reflects our commitment to delivering exceptional results for our clients</p>
+      </div>
+      <div class="stats-row reveal">
+        <div class="stat-item"><div class="stat-num"><span class="count-stat">0</span><span class="stat-unit">%</span></div><div class="stat-label">SEO Avg Growth</div></div>
+        <div class="stat-item"><div class="stat-num"><span class="count-stat">0</span><span class="stat-unit">%</span></div><div class="stat-label">Engagement Rate</div></div>
+        <div class="stat-item"><div class="stat-num"><span class="count-stat">0</span><span class="stat-unit">x</span></div><div class="stat-label">Average ROI</div></div>
+        <div class="stat-item"><div class="stat-num"><span class="count-stat">0</span><span class="stat-unit">%</span></div><div class="stat-label">Client Retention</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Studies -->
+  <div class="dark-section" style="padding-top:0">
+    <div class="section" style="padding-top:0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:0">
+        <div>
+          <div class="section-label">Our Work</div>
+          <h2 class="section-title white">Proven Case<br>Studies</h2>
+        </div>
+        <a href="#" class="btn-dark-outline" onclick="navigate('case-study');return false">All Case Studies <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="cases-grid mt-60">
+        <a href="#" class="case-card reveal" onclick="navigate('case-study');return false">
+          <div class="case-img">
+            <div class="case-img-inner" style="background:linear-gradient(135deg,#0f78ed22,#0f78ed44);flex-direction:column;gap:12px">
+              <div style="font-size:3rem">🚀</div>
+              <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:rgba(255,255,255,0.15)">EARNY</div>
+            </div>
+            <div class="case-img-label">SaaS Growth</div>
+          </div>
+          <div class="case-body">
+            <div class="case-client">Earny Finance</div>
+            <div class="case-title">340% organic traffic growth in 8 months</div>
+            <div class="case-desc">A comprehensive SEO and content strategy that transformed Earny's digital presence and dominated competitive fintech keywords.</div>
+            <div class="case-link">Full Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+        </a>
+        <a href="#" class="case-card reveal" onclick="navigate('case-study');return false">
+          <div class="case-img">
+            <div class="case-img-inner" style="background:linear-gradient(135deg,#111,#222);flex-direction:column;gap:12px">
+              <div style="font-size:3rem">🎯</div>
+              <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:rgba(255,255,255,0.15)">SCOMISH</div>
+            </div>
+            <div class="case-img-label">E-Commerce</div>
+          </div>
+          <div class="case-body">
+            <div class="case-client">Scomish Retail</div>
+            <div class="case-title">5.2x ROAS on paid social campaigns</div>
+            <div class="case-desc">Precision-targeted Meta and Google campaigns with dynamic creative testing that slashed CAC while scaling revenue.</div>
+            <div class="case-link">Full Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Choose Section -->
+  <div class="section">
+    <div class="section-label">Why Pixantra</div>
+    <h2 class="section-title">We Are Your Best<br>Marketing Partner</h2>
+    <div class="why-grid">
+      <div class="why-features">
+        <div class="why-feat reveal">
+          <div class="why-feat-icon">🔬</div>
+          <div>
+            <div class="why-feat-title">Research-First Approach</div>
+            <div class="why-feat-desc">We dive deep into market data, competitor analysis, and audience insights before crafting any strategy — ensuring every decision is backed by evidence.</div>
+          </div>
+        </div>
+        <div class="why-feat reveal">
+          <div class="why-feat-icon">💡</div>
+          <div>
+            <div class="why-feat-title">Creative Intelligence</div>
+            <div class="why-feat-desc">Blending analytical rigor with creative excellence to develop campaigns that stand out in crowded markets and resonate deeply with target audiences.</div>
+          </div>
+        </div>
+        <div class="why-feat reveal">
+          <div class="why-feat-icon">🤝</div>
+          <div>
+            <div class="why-feat-title">Transparent Partnership</div>
+            <div class="why-feat-desc">Real-time dashboards, weekly reports, and dedicated account managers keep you informed and in control of every aspect of your campaigns.</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual reveal">
+        <div class="why-visual-bg"></div>
+        <div class="why-visual-content">
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--blue);font-weight:700;margin-bottom:32px">Performance Dashboard</div>
+          <div class="why-metric">
+            <div class="why-metric-label">SEO Rankings</div>
+            <div class="why-metric-bar"><div class="why-metric-fill" style="width:0%" data-width="88%"></div></div>
+            <div class="why-metric-val">88%</div>
+          </div>
+          <div class="why-metric">
+            <div class="why-metric-label">Paid Media ROAS</div>
+            <div class="why-metric-bar"><div class="why-metric-fill" style="width:0%" data-width="76%"></div></div>
+            <div class="why-metric-val">5.2x</div>
+          </div>
+          <div class="why-metric">
+            <div class="why-metric-label">Client Satisfaction</div>
+            <div class="why-metric-bar"><div class="why-metric-fill" style="width:0%" data-width="97%"></div></div>
+            <div class="why-metric-val">97%</div>
+          </div>
+          <div class="why-metric">
+            <div class="why-metric-label">Retention Rate</div>
+            <div class="why-metric-bar"><div class="why-metric-fill" style="width:0%" data-width="92%"></div></div>
+            <div class="why-metric-val">92%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonials">
+    <div style="text-align:center;padding:0 40px;margin-bottom:60px">
+      <div class="section-label" style="justify-content:center">Client Love</div>
+      <h2 class="section-title center">Words From Our Clients</h2>
+    </div>
+    <div style="overflow:hidden">
+      <div class="testimonials-track" id="testimonials-track">
+        <div class="testimonial-card"><div class="stars">★★★★★</div><div class="testimonial-text">"Pixantra completely transformed our digital presence. Within 6 months, our organic traffic tripled and we're now ranking for keywords we never dreamed possible."</div><div class="testimonial-author"><div class="testimonial-avatar">CP</div><div><div class="testimonial-name">Cristina Perry</div><div class="testimonial-role">Art Director, Copper Agency</div></div></div></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><div class="testimonial-text">"The paid ads team delivered a 5x ROAS in the first quarter. Their creative testing approach and data-driven optimization is unlike anything we've experienced before."</div><div class="testimonial-author"><div class="testimonial-avatar">MP</div><div><div class="testimonial-name">Marcus Powell</div><div class="testimonial-role">CEO, Scomish</div></div></div></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><div class="testimonial-text">"Their content strategy established us as true thought leaders in our space. The quality of leads coming through organic channels has been exceptional."</div><div class="testimonial-author"><div class="testimonial-avatar">SM</div><div><div class="testimonial-name">Sarah Mitchell</div><div class="testimonial-role">CMO, TechFlow</div></div></div></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><div class="testimonial-text">"Pixantra's email campaigns drove a 280% increase in repeat purchases. Their segmentation and personalization expertise is world-class."</div><div class="testimonial-author"><div class="testimonial-avatar">JR</div><div><div class="testimonial-name">James Rodriguez</div><div class="testimonial-role">Founder, EduLearn</div></div></div></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><div class="testimonial-text">"Pixantra completely transformed our digital presence. Within 6 months, our organic traffic tripled and we're now ranking for keywords we never dreamed possible."</div><div class="testimonial-author"><div class="testimonial-avatar">CP</div><div><div class="testimonial-name">Cristina Perry</div><div class="testimonial-role">Art Director, Copper Agency</div></div></div></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><div class="testimonial-text">"The paid ads team delivered a 5x ROAS in the first quarter. Their creative testing approach and data-driven optimization is unlike anything we've experienced before."</div><div class="testimonial-author"><div class="testimonial-avatar">MP</div><div><div class="testimonial-name">Marcus Powell</div><div class="testimonial-role">CEO, Scomish</div></div></div></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><div class="testimonial-text">"Their content strategy established us as true thought leaders in our space. The quality of leads coming through organic channels has been exceptional."</div><div class="testimonial-author"><div class="testimonial-avatar">SM</div><div><div class="testimonial-name">Sarah Mitchell</div><div class="testimonial-role">CMO, TechFlow</div></div></div></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><div class="testimonial-text">"Pixantra's email campaigns drove a 280% increase in repeat purchases. Their segmentation and personalization expertise is world-class."</div><div class="testimonial-author"><div class="testimonial-avatar">JR</div><div><div class="testimonial-name">James Rodriguez</div><div class="testimonial-role">Founder, EduLearn</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-label"><span>Ready to Scale?</span></div>
+    <h2 class="cta-title">Let's Build Something<br>Remarkable Together</h2>
+    <p class="cta-sub">Join 200+ brands who trust Pixantra to drive their growth. Let's start with a free strategy session.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-white" onclick="navigate('contact');return false">Book Free Consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#" class="btn-dark-outline" onclick="navigate('case-study');return false">View Our Work</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="navigate('home');return false">Pix<span>antra</span></a>
+          <p class="footer-desc">Performance-driven digital marketing agency helping ambitious brands achieve extraordinary growth.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Pages</div>
+          <div class="footer-links">
+            <a href="#" onclick="navigate('home');return false">Home</a>
+            <a href="#" onclick="navigate('about');return false">About Us</a>
+            <a href="#" onclick="navigate('services');return false">Services</a>
+            <a href="#" onclick="navigate('why');return false">Why Us</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Work</div>
+          <div class="footer-links">
+            <a href="#" onclick="navigate('case-study');return false">Case Studies</a>
+            <a href="#" onclick="navigate('pricing');return false">Pricing</a>
+            <a href="#" onclick="navigate('contact');return false">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-links">
+            <a href="#">hello@pixantra.com</a>
+            <a href="#">+1 (555) 234-5678</a>
+            <a href="#">New York, NY</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 <span>Pixantra</span>. All rights reserved.</div>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">X</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">ig</a>
+          <a href="#" class="social-btn">yt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== ABOUT PAGE ======================== -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Our Story</div>
+      <h1 class="page-hero-title">Turning Bold Ideas Into<br>Market-Moving Results</h1>
+      <p class="page-hero-sub">Founded in 2018, Pixantra has grown from a two-person startup to a 40+ person agency trusted by industry-leading brands worldwide.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-img-stack reveal">
+        <div class="about-img-main">
+          <div style="text-align:center;color:rgba(255,255,255,0.8);font-family:'Syne',sans-serif">
+            <div style="font-size:4rem;margin-bottom:8px">🏆</div>
+            <div style="font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;opacity:0.7">Agency of the Year</div>
+          </div>
+        </div>
+        <div class="about-img-accent">
+          <div style="text-align:center;color:rgba(255,255,255,0.5)">
+            <div style="font-size:2.5rem;margin-bottom:8px">✦</div>
+            <div style="font-family:'Syne',sans-serif;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase">Since 2018</div>
+          </div>
+        </div>
+        <div class="about-float-badge">
+          <div class="about-float-num">200+</div>
+          <div class="about-float-text">Brands Grown</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">We Don't Just Run Campaigns — We Build Growth Engines</h2>
+        <p class="section-desc">Pixantra is a collective of strategists, creatives, and data scientists united by one goal: making your brand impossible to ignore. We combine cutting-edge technology with human creativity to deliver marketing that truly works.</p>
+        <div class="about-list">
+          <div class="about-list-item">
+            <div class="about-list-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="about-list-text">Data-driven strategies built on rigorous market research and real-time analytics that adapt to your market.</div>
+          </div>
+          <div class="about-list-item">
+            <div class="about-list-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="about-list-text">Full-funnel expertise from awareness through conversion and retention — we own the entire growth journey.</div>
+          </div>
+          <div class="about-list-item">
+            <div class="about-list-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="about-list-text">Transparent reporting with custom dashboards giving you real-time visibility into every campaign performance metric.</div>
+          </div>
+          <div class="about-list-item">
+            <div class="about-list-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="about-list-text">A dedicated team that treats your business like their own, with senior talent leading every account.</div>
+          </div>
+        </div>
+        <div style="margin-top:40px">
+          <a href="#" class="btn-blue" onclick="navigate('contact');return false">Work With Us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="dark-section">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">200<span class="stat-unit">+</span></div><div class="stat-label">Clients Served</div></div>
+        <div class="stat-item"><div class="stat-num">7<span class="stat-unit">yr</span></div><div class="stat-label">In Business</div></div>
+        <div class="stat-item"><div class="stat-num">40<span class="stat-unit">+</span></div><div class="stat-label">Team Members</div></div>
+        <div class="stat-item"><div class="stat-num">18<span class="stat-unit">+</span></div><div class="stat-label">Industry Awards</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div class="section">
+    <div style="text-align:center">
+      <div class="section-label" style="justify-content:center">The Crew</div>
+      <h2 class="section-title center">Meet the Minds Behind<br>Your Growth</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">AK</div>
+        <div class="team-name">Alex Kim</div>
+        <div class="team-role">CEO & Founder</div>
+        <div class="team-bio">10+ years driving growth for Fortune 500s and high-growth startups across tech, retail, and finance.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">SR</div>
+        <div class="team-name">Sofia Reyes</div>
+        <div class="team-role">Head of Strategy</div>
+        <div class="team-bio">Former McKinsey consultant turned digital strategist, specializing in brand positioning and market entry.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">JL</div>
+        <div class="team-name">James Lee</div>
+        <div class="team-role">Creative Director</div>
+        <div class="team-bio">Award-winning creative with a track record of campaigns that go viral and build brand equity that lasts.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">NP</div>
+        <div class="team-name">Nina Patel</div>
+        <div class="team-role">Head of Performance</div>
+        <div class="team-bio">Media buying and conversion optimization expert who has managed $50M+ in paid media spend.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-label"><span>Join Our Clients</span></div>
+    <h2 class="cta-title">Ready to Work With<br>the Best?</h2>
+    <p class="cta-sub">Let's have a conversation about your goals and how Pixantra can help you achieve them faster.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-white" onclick="navigate('contact');return false">Get Started Today</a>
+      <a href="#" class="btn-dark-outline" onclick="navigate('pricing');return false">See Pricing</a>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><a href="#" class="nav-logo" onclick="navigate('home');return false">Pix<span>antra</span></a><p class="footer-desc">Performance-driven digital marketing agency helping ambitious brands achieve extraordinary growth.</p></div>
+        <div><div class="footer-col-title">Pages</div><div class="footer-links"><a href="#" onclick="navigate('home');return false">Home</a><a href="#" onclick="navigate('about');return false">About</a><a href="#" onclick="navigate('services');return false">Services</a><a href="#" onclick="navigate('why');return false">Why Us</a></div></div>
+        <div><div class="footer-col-title">Work</div><div class="footer-links"><a href="#" onclick="navigate('case-study');return false">Case Studies</a><a href="#" onclick="navigate('pricing');return false">Pricing</a><a href="#" onclick="navigate('contact');return false">Contact</a></div></div>
+        <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="#">hello@pixantra.com</a><a href="#">+1 (555) 234-5678</a><a href="#">New York, NY</a></div></div>
+      </div>
+      <div class="footer-bottom"><div class="footer-copy">© 2025 <span>Pixantra</span>. All rights reserved.</div><div class="footer-socials"><a href="#" class="social-btn">X</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">ig</a><a href="#" class="social-btn">yt</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== SERVICES PAGE ======================== -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-label">What We Offer</div>
+      <h1 class="page-hero-title">Full-Spectrum Digital<br>Marketing Services</h1>
+      <p class="page-hero-sub">From search to social, paid to organic — every service is built around one thing: growing your business faster.</p>
+    </div>
+  </div>
+
+  <div class="services-full">
+    <div class="service-full-row">
+      <div class="service-visual">
+        <div class="service-visual-icon">📈</div>
+        <div style="text-align:center;position:relative;z-index:1">
+          <div style="font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:rgba(255,255,255,0.06);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap">SEO</div>
+          <div class="service-visual-badge">Search Engine Optimization</div>
+        </div>
+      </div>
+      <div class="service-content">
+        <div class="section-label">01</div>
+        <h2 class="section-title">Dominate Search Rankings with Strategic SEO</h2>
+        <p class="section-desc">Our holistic SEO approach combines technical excellence, authoritative content, and strategic link acquisition to build sustainable organic growth that compounds over time.</p>
+        <div class="service-tags">
+          <span class="service-tag">Technical SEO</span>
+          <span class="service-tag">Keyword Research</span>
+          <span class="service-tag">Link Building</span>
+          <span class="service-tag">On-Page Optimization</span>
+          <span class="service-tag">Local SEO</span>
+          <span class="service-tag">E-commerce SEO</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-divider"></div>
+    <div class="service-full-row">
+      <div class="service-visual">
+        <div class="service-visual-icon">🎯</div>
+        <div style="text-align:center;position:relative;z-index:1">
+          <div class="service-visual-badge">Paid Advertising</div>
+        </div>
+      </div>
+      <div class="service-content">
+        <div class="section-label">02</div>
+        <h2 class="section-title">Paid Media That Maximizes Every Dollar Spent</h2>
+        <p class="section-desc">Data-driven paid advertising across every major platform. We build, test, and optimize campaigns that consistently deliver above-market ROAS while scaling efficiently.</p>
+        <div class="service-tags">
+          <span class="service-tag">Google Ads</span>
+          <span class="service-tag">Meta Ads</span>
+          <span class="service-tag">LinkedIn Ads</span>
+          <span class="service-tag">Creative Testing</span>
+          <span class="service-tag">Retargeting</span>
+          <span class="service-tag">Shopping Ads</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-divider"></div>
+    <div class="service-full-row">
+      <div class="service-visual">
+        <div class="service-visual-icon">✍️</div>
+        <div style="text-align:center;position:relative;z-index:1">
+          <div class="service-visual-badge">Content Strategy</div>
+        </div>
+      </div>
+      <div class="service-content">
+        <div class="section-label">03</div>
+        <h2 class="section-title">Content That Converts Readers Into Revenue</h2>
+        <p class="section-desc">Strategic content creation and distribution that builds authority, attracts qualified traffic, and nurtures prospects through every stage of the buying journey.</p>
+        <div class="service-tags">
+          <span class="service-tag">Content Strategy</span>
+          <span class="service-tag">Copywriting</span>
+          <span class="service-tag">Video Production</span>
+          <span class="service-tag">Infographics</span>
+          <span class="service-tag">Case Studies</span>
+          <span class="service-tag">Thought Leadership</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-divider"></div>
+    <div class="service-full-row">
+      <div class="service-visual">
+        <div class="service-visual-icon">📱</div>
+        <div style="text-align:center;position:relative;z-index:1">
+          <div class="service-visual-badge">Social Media</div>
+        </div>
+      </div>
+      <div class="service-content">
+        <div class="section-label">04</div>
+        <h2 class="section-title">Social Media That Builds Real Communities</h2>
+        <p class="section-desc">From strategy to daily execution, we build engaged social communities that amplify your brand message and drive meaningful business results across every platform.</p>
+        <div class="service-tags">
+          <span class="service-tag">Community Management</span>
+          <span class="service-tag">Content Calendar</span>
+          <span class="service-tag">Influencer Marketing</span>
+          <span class="service-tag">Social Analytics</span>
+          <span class="service-tag">Crisis Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-label"><span>Let's Talk</span></div>
+    <h2 class="cta-title">Which Service Does<br>Your Brand Need?</h2>
+    <p class="cta-sub">Book a free 30-minute strategy call and we'll recommend the perfect service mix for your goals and budget.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-white" onclick="navigate('contact');return false">Book Free Call</a>
+      <a href="#" class="btn-dark-outline" onclick="navigate('pricing');return false">View Pricing</a>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><a href="#" class="nav-logo" onclick="navigate('home');return false">Pix<span>antra</span></a><p class="footer-desc">Performance-driven digital marketing agency helping ambitious brands achieve extraordinary growth.</p></div>
+        <div><div class="footer-col-title">Pages</div><div class="footer-links"><a href="#" onclick="navigate('home');return false">Home</a><a href="#" onclick="navigate('about');return false">About</a><a href="#" onclick="navigate('services');return false">Services</a></div></div>
+        <div><div class="footer-col-title">Work</div><div class="footer-links"><a href="#" onclick="navigate('case-study');return false">Case Studies</a><a href="#" onclick="navigate('pricing');return false">Pricing</a><a href="#" onclick="navigate('contact');return false">Contact</a></div></div>
+        <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="#">hello@pixantra.com</a><a href="#">+1 (555) 234-5678</a></div></div>
+      </div>
+      <div class="footer-bottom"><div class="footer-copy">© 2025 <span>Pixantra</span>. All rights reserved.</div><div class="footer-socials"><a href="#" class="social-btn">X</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">ig</a><a href="#" class="social-btn">yt</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== WHY US PAGE ======================== -->
+<div class="page" id="page-why">
+  <div class="why-hero-dark">
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Why Pixantra</div>
+      <h1 class="page-hero-title">The Agency That<br>Actually Delivers</h1>
+      <p class="page-hero-sub" style="color:var(--gray)">We're not here to run campaigns. We're here to build growth systems that compound and create long-term competitive advantages for your brand.</p>
+    </div>
+  </div>
+
+  <!-- Process -->
+  <div class="process-section">
+    <div style="text-align:center">
+      <div class="section-label" style="justify-content:center">Our Process</div>
+      <h2 class="section-title center">How We Turn Strategy<br>Into Success</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-step-num">01</div>
+        <div class="process-step-title">Discovery</div>
+        <div class="process-step-desc">Deep-dive into your business, market, competitors, and audience to build a complete picture of opportunity.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-step-num">02</div>
+        <div class="process-step-title">Strategy</div>
+        <div class="process-step-desc">Custom roadmap built around your goals, timelines, and budget with clear KPIs and milestones defined.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-step-num">03</div>
+        <div class="process-step-title">Execute</div>
+        <div class="process-step-desc">Senior-led execution with rigorous quality control, creative excellence, and rapid iteration cycles.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-step-num">04</div>
+        <div class="process-step-title">Scale</div>
+        <div class="process-step-desc">Continuously optimize and scale what works, eliminating waste and doubling down on highest-impact activities.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="dark-section">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div style="text-align:center;margin-bottom:60px">
+        <div class="section-label" style="justify-content:center">Proven Results</div>
+        <h2 class="section-title white center">Numbers That Define<br>Our Impact</h2>
+      </div>
+      <div class="results-grid">
+        <div class="result-card reveal">
+          <div class="result-num">340%</div>
+          <div class="result-label">Average Organic Traffic Growth</div>
+          <div class="result-desc">Our SEO clients see an average 340% increase in organic traffic within the first 12 months of working with us.</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="result-num">5.2x</div>
+          <div class="result-label">Average Paid Media ROAS</div>
+          <div class="result-desc">Our paid advertising campaigns consistently deliver above 5x return on ad spend across e-commerce, SaaS, and B2B clients.</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="result-num">97%</div>
+          <div class="result-label">Client Retention Rate</div>
+          <div class="result-desc">Once brands start working with Pixantra, they don't leave. Our retention rate speaks to the quality and consistency of our results.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Features -->
+  <div class="section">
+    <div style="text-align:center">
+      <div class="section-label" style="justify-content:center">What Sets Us Apart</div>
+      <h2 class="section-title center">6 Reasons Brands<br>Choose Pixantra</h2>
+    </div>
+    <div class="services-grid" style="margin-top:60px">
+      <div class="why-feat reveal" style="flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px">
+        <div class="why-feat-icon" style="margin-bottom:20px;width:52px;height:52px;border-radius:12px">🧠</div>
+        <div class="why-feat-title" style="font-size:1.05rem">Senior-Led Teams</div>
+        <div class="why-feat-desc">No juniors on your account. Every client works directly with senior strategists and specialists with 7+ years experience.</div>
+      </div>
+      <div class="why-feat reveal" style="flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px">
+        <div class="why-feat-icon" style="margin-bottom:20px;width:52px;height:52px;border-radius:12px">📊</div>
+        <div class="why-feat-title" style="font-size:1.05rem">Real-Time Reporting</div>
+        <div class="why-feat-desc">Custom dashboards with live data so you always know exactly what's happening with your campaigns, 24/7.</div>
+      </div>
+      <div class="why-feat reveal" style="flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px">
+        <div class="why-feat-icon" style="margin-bottom:20px;width:52px;height:52px;border-radius:12px">⚡</div>
+        <div class="why-feat-title" style="font-size:1.05rem">Agile Execution</div>
+        <div class="why-feat-desc">Two-week sprint cycles with continuous optimization mean we adapt fast to market changes and new opportunities.</div>
+      </div>
+      <div class="why-feat reveal" style="flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px">
+        <div class="why-feat-icon" style="margin-bottom:20px;width:52px;height:52px;border-radius:12px">🔍</div>
+        <div class="why-feat-title" style="font-size:1.05rem">Deep Research</div>
+        <div class="why-feat-desc">Every strategy starts with comprehensive market analysis — we never guess, we always validate with data first.</div>
+      </div>
+      <div class="why-feat reveal" style="flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px">
+        <div class="why-feat-icon" style="margin-bottom:20px;width:52px;height:52px;border-radius:12px">🌐</div>
+        <div class="why-feat-title" style="font-size:1.05rem">Full-Funnel Coverage</div>
+        <div class="why-feat-desc">From awareness to retention, we manage the entire marketing funnel so nothing falls through the cracks.</div>
+      </div>
+      <div class="why-feat reveal" style="flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px">
+        <div class="why-feat-icon" style="margin-bottom:20px;width:52px;height:52px;border-radius:12px">🤝</div>
+        <div class="why-feat-title" style="font-size:1.05rem">True Partnership</div>
+        <div class="why-feat-desc">We align our incentives with yours. Performance bonuses, shared KPIs, and genuine investment in your success.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-label"><span>The Pixantra Difference</span></div>
+    <h2 class="cta-title">Experience Marketing<br>Done Right</h2>
+    <p class="cta-sub">Start with a free strategy session and see firsthand how Pixantra approaches growth differently.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-white" onclick="navigate('contact');return false">Free Strategy Call</a>
+      <a href="#" class="btn-dark-outline" onclick="navigate('case-study');return false">See Our Results</a>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><a href="#" class="nav-logo" onclick="navigate('home');return false">Pix<span>antra</span></a><p class="footer-desc">Performance-driven digital marketing agency helping ambitious brands achieve extraordinary growth.</p></div>
+        <div><div class="footer-col-title">Pages</div><div class="footer-links"><a href="#" onclick="navigate('home');return false">Home</a><a href="#" onclick="navigate('about');return false">About</a><a href="#" onclick="navigate('services');return false">Services</a><a href="#" onclick="navigate('why');return false">Why Us</a></div></div>
+        <div><div class="footer-col-title">Work</div><div class="footer-links"><a href="#" onclick="navigate('case-study');return false">Case Studies</a><a href="#" onclick="navigate('pricing');return false">Pricing</a><a href="#" onclick="navigate('contact');return false">Contact</a></div></div>
+        <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="#">hello@pixantra.com</a></div></div>
+      </div>
+      <div class="footer-bottom"><div class="footer-copy">© 2025 <span>Pixantra</span>. All rights reserved.</div><div class="footer-socials"><a href="#" class="social-btn">X</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">ig</a><a href="#" class="social-btn">yt</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== PRICING PAGE ======================== -->
+<div class="page" id="page-pricing">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Pricing</div>
+      <h1 class="page-hero-title">Simple, Transparent<br>Pricing for Every Stage</h1>
+      <p class="page-hero-sub">No hidden fees, no long-term contracts you can't exit. Just straightforward pricing tied to real results.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="pricing-toggle">
+      <span class="toggle-label active" id="monthly-label">Monthly</span>
+      <div class="toggle-track" id="billing-toggle" onclick="toggleBilling()"><div class="toggle-thumb"></div></div>
+      <span class="toggle-label" id="yearly-label">Yearly</span>
+      <span class="save-badge">Save 20%</span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price"><sup>$</sup><span class="price-val" data-monthly="1499" data-yearly="1199">1,499</span><sub>/mo</sub></div>
+        <div class="pricing-desc">Perfect for growing businesses ready to invest in professional digital marketing and build a strong foundation.</div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>SEO Audit & Strategy</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>4 Blog Posts / Month</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Social Media (2 platforms)</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Monthly Reporting</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Email Support</div>
+        </div>
+        <a href="#" class="btn-pricing btn-pricing-outline" onclick="navigate('contact');return false">Get Started</a>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-popular">Most Popular</div>
+        <div class="pricing-plan">Growth</div>
+        <div class="pricing-price"><sup>$</sup><span class="price-val" data-monthly="3499" data-yearly="2799">3,499</span><sub>/mo</sub></div>
+        <div class="pricing-desc" style="color:var(--gray)">For ambitious brands serious about scaling their digital presence and dominating their market category.</div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Full SEO Management</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>10 Content Pieces / Month</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Paid Ads Management (up to $20K)</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>All Social Platforms</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Weekly Reporting + Dashboard</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Dedicated Account Manager</div>
+        </div>
+        <a href="#" class="btn-pricing btn-pricing-solid" onclick="navigate('contact');return false">Get Started</a>
+      </div>
+      <div class="pricing-card reveal">
+        <div class="pricing-plan">Enterprise</div>
+        <div class="pricing-price" style="font-size:2rem;padding-top:8px">Custom</div>
+        <div class="pricing-desc">Tailored solutions for established brands with complex needs, multiple markets, or enterprise-scale operations.</div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Full-Service Marketing Team</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Unlimited Content Production</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Unlimited Ad Spend Management</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Multi-Market Strategy</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>C-Suite Strategy Sessions</div>
+          <div class="pricing-feature"><div class="pricing-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>24/7 Priority Support</div>
+        </div>
+        <a href="#" class="btn-pricing btn-pricing-outline" onclick="navigate('contact');return false">Contact Sales</a>
+      </div>
+    </div>
+
+    <div class="pricing-comparison reveal">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Features</th>
+            <th>Starter</th>
+            <th>Growth</th>
+            <th>Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>SEO Services</td><td><span class="check-yes">Basic</span></td><td><span class="check-yes">Full</span></td><td><span class="check-yes">Advanced</span></td></tr>
+          <tr><td>Paid Advertising</td><td><span class="check-no">—</span></td><td><span class="check-yes">Up to $20K</span></td><td><span class="check-yes">Unlimited</span></td></tr>
+          <tr><td>Content / Month</td><td><span class="check-yes">4 pieces</span></td><td><span class="check-yes">10 pieces</span></td><td><span class="check-yes">Unlimited</span></td></tr>
+          <tr><td>Social Platforms</td><td><span class="check-yes">2</span></td><td><span class="check-yes">All</span></td><td><span class="check-yes">All + Custom</span></td></tr>
+          <tr><td>Dedicated AM</td><td><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Custom Dashboard</td><td><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Strategy Sessions</td><td><span class="check-yes">Monthly</span></td><td><span class="check-yes">Weekly</span></td><td><span class="check-yes">On-demand</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-label"><span>Not Sure?</span></div>
+    <h2 class="cta-title">Let's Find the Right<br>Plan for You</h2>
+    <p class="cta-sub">Book a free consultation and we'll recommend the exact services and investment level that makes sense for your goals.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-white" onclick="navigate('contact');return false">Book Free Consultation</a>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><a href="#" class="nav-logo" onclick="navigate('home');return false">Pix<span>antra</span></a><p class="footer-desc">Performance-driven digital marketing agency helping ambitious brands achieve extraordinary growth.</p></div>
+        <div><div class="footer-col-title">Pages</div><div class="footer-links"><a href="#" onclick="navigate('home');return false">Home</a><a href="#" onclick="navigate('about');return false">About</a><a href="#" onclick="navigate('services');return false">Services</a></div></div>
+        <div><div class="footer-col-title">Work</div><div class="footer-links"><a href="#" onclick="navigate('case-study');return false">Case Studies</a><a href="#" onclick="navigate('pricing');return false">Pricing</a><a href="#" onclick="navigate('contact');return false">Contact</a></div></div>
+        <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="#">hello@pixantra.com</a></div></div>
+      </div>
+      <div class="footer-bottom"><div class="footer-copy">© 2025 <span>Pixantra</span>. All rights reserved.</div><div class="footer-socials"><a href="#" class="social-btn">X</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">ig</a><a href="#" class="social-btn">yt</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== CASE STUDY PAGE ======================== -->
+<div class="page" id="page-case-study">
+  <div class="case-hero">
+    <div class="case-hero-inner">
+      <div class="page-hero-label" style="color:var(--blue)">Our Work</div>
+      <h1 class="case-hero-title">Real Results for<br>Real Businesses</h1>
+      <p class="page-hero-sub" style="color:var(--gray);margin-bottom:40px">Explore how we've transformed brands across industries with data-driven marketing that delivers measurable impact.</p>
+      <div class="case-filters">
+        <div class="case-filter active" onclick="filterCases(this,'all')">All Projects</div>
+        <div class="case-filter" onclick="filterCases(this,'seo')">SEO</div>
+        <div class="case-filter" onclick="filterCases(this,'paid')">Paid Media</div>
+        <div class="case-filter" onclick="filterCases(this,'content')">Content</div>
+        <div class="case-filter" onclick="filterCases(this,'brand')">Branding</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dark-section" style="padding-top:60px">
+    <div class="section" style="padding-top:0">
+      <div class="cases-grid-3">
+        <a href="#" class="case-card" data-cat="seo" style="text-decoration:none">
+          <div class="case-img"><div class="case-img-inner" style="background:linear-gradient(135deg,#0f78ed15,#0f78ed30)"><div style="font-size:2.5rem">🚀</div></div><div class="case-img-label">SEO</div></div>
+          <div class="case-body"><div class="case-client">Earny Finance</div><div class="case-title">340% organic growth in 8 months</div><div class="case-desc">Comprehensive SEO strategy transforming Earny's organic presence.</div><div class="case-link">Full Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M7 17L17 7M7 7h10v10"/></svg></div></div>
+        </a>
+        <a href="#" class="case-card" data-cat="paid" style="text-decoration:none">
+          <div class="case-img"><div class="case-img-inner" style="background:linear-gradient(135deg,#111,#1e1e1e)"><div style="font-size:2.5rem">🎯</div></div><div class="case-img-label">Paid Media</div></div>
+          <div class="case-body"><div class="case-client">Scomish Retail</div><div class="case-title">5.2x ROAS on paid social</div><div class="case-desc">Precision-targeted campaigns slashing CAC while scaling revenue.</div><div class="case-link">Full Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M7 17L17 7M7 7h10v10"/></svg></div></div>
+        </a>
+        <a href="#" class="case-card" data-cat="content" style="text-decoration:none">
+          <div class="case-img"><div class="case-img-inner" style="background:linear-gradient(135deg,#0a2a0a,#0a1a0a)"><div style="font-size:2.5rem">📚</div></div><div class="case-img-label">Content</div></div>
+          <div class="case-body"><div class="case-client">EduLearn Platform</div><div class="case-title">280% increase in lead quality</div><div class="case-desc">Content-driven inbound strategy attracting high-intent decision makers.</div><div class="case-link">Full Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M7 17L17 7M7 7h10v10"/></svg></div></div>
+        </a>
+        <a href="#" class="case-card" data-cat="brand" style="text-decoration:none">
+          <div class="case-img"><div class="case-img-inner" style="background:linear-gradient(135deg,#1a0a2a,#0f0620)"><div style="font-size:2.5rem">✨</div></div><div class="case-img-label">Branding</div></div>
+          <div class="case-body"><div class="case-client">Fictional Studio</div><div class="case-title">Complete brand repositioning</div><div class="case-desc">New identity driving 89% increase in premium client acquisition.</div><div class="case-link">Full Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M7 17L17 7M7 7h10v10"/></svg></div></div>
+        </a>
+        <a href="#" class="case-card" data-cat="seo" style="text-decoration:none">
+          <div class="case-img"><div class="case-img-inner" style="background:linear-gradient(135deg,#0a1520,#091020)"><div style="font-size:2.5rem">🌐</div></div><div class="case-img-label">SEO</div></div>
+          <div class="case-body"><div class="case-client">TechFlow SaaS</div><div class="case-title">From page 8 to #1 in 6 months</div><div class="case-desc">Technical SEO overhaul and content expansion dominating competitive terms.</div><div class="case-link">Full Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M7 17L17 7M7 7h10v10"/></svg></div></div>
+        </a>
+        <a href="#" class="case-card" data-cat="paid" style="text-decoration:none">
+          <div class="case-img"><div class="case-img-inner" style="background:linear-gradient(135deg,#1a0a0a,#200a0a)"><div style="font-size:2.5rem">💰</div></div><div class="case-img-label">Paid Media</div></div>
+          <div class="case-body"><div class="case-client">Nexus Commerce</div><div class="case-title">$2M revenue in 90 days via Google</div><div class="case-desc">Shopping campaigns and search ads built for scale from day one.</div><div class="case-link">Full Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M7 17L17 7M7 7h10v10"/></svg></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-label"><span>Be Our Next Case Study</span></div>
+    <h2 class="cta-title">Your Success Story<br>Starts Here</h2>
+    <p class="cta-sub">Every case study started with a single conversation. Let's have ours today.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-white" onclick="navigate('contact');return false">Start Your Project</a>
+      <a href="#" class="btn-dark-outline" onclick="navigate('pricing');return false">View Pricing</a>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><a href="#" class="nav-logo" onclick="navigate('home');return false">Pix<span>antra</span></a><p class="footer-desc">Performance-driven digital marketing agency helping ambitious brands achieve extraordinary growth.</p></div>
+        <div><div class="footer-col-title">Pages</div><div class="footer-links"><a href="#" onclick="navigate('home');return false">Home</a><a href="#" onclick="navigate('about');return false">About</a><a href="#" onclick="navigate('services');return false">Services</a></div></div>
+        <div><div class="footer-col-title">Work</div><div class="footer-links"><a href="#" onclick="navigate('case-study');return false">Case Studies</a><a href="#" onclick="navigate('pricing');return false">Pricing</a><a href="#" onclick="navigate('contact');return false">Contact</a></div></div>
+        <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="#">hello@pixantra.com</a></div></div>
+      </div>
+      <div class="footer-bottom"><div class="footer-copy">© 2025 <span>Pixantra</span>. All rights reserved.</div><div class="footer-socials"><a href="#" class="social-btn">X</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">ig</a><a href="#" class="social-btn">yt</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== CONTACT PAGE ======================== -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Let's Talk</div>
+      <h1 class="page-hero-title">Ready to Grow? Let's<br>Start a Conversation</h1>
+      <p class="page-hero-sub">Whether you have a specific project in mind or just want to explore what's possible, we'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div>
+          <div class="section-label">Get in Touch</div>
+          <h2 class="section-title">We're Here to<br>Answer Every Question</h2>
+          <p class="section-desc">Drop us a line or schedule a call. We respond to every inquiry within 24 hours — usually much sooner.</p>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div>
+            <div class="contact-detail-label">Email Us</div>
+            <div class="contact-detail-val">hello@pixantra.com</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div>
+            <div class="contact-detail-label">Call Us</div>
+            <div class="contact-detail-val">+1 (555) 234-5678</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div>
+            <div class="contact-detail-label">Office</div>
+            <div class="contact-detail-val">250 Park Avenue, New York, NY 10017</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div>
+            <div class="contact-detail-label">Hours</div>
+            <div class="contact-detail-val">Mon–Fri: 9am–6pm EST</div>
+          </div>
+        </div>
+        <!-- Dark info card -->
+        <div style="background:var(--dark);border-radius:var(--radius-lg);padding:32px;margin-top:8px">
+          <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:12px">Free Strategy Session</div>
+          <div style="font-size:0.88rem;color:var(--gray);line-height:1.7;margin-bottom:20px">Book a 30-minute call with a senior strategist. No sales pitch, just genuine advice on how to grow your business.</div>
+          <a href="#" class="btn-blue" style="font-size:0.88rem;padding:12px 24px" onclick="document.getElementById('contact-form').scrollIntoView({behavior:'smooth'});return false">Book Now →</a>
+        </div>
+      </div>
+      <div class="contact-form reveal" id="contact-form">
+        <div style="margin-bottom:32px">
+          <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--text-dark);margin-bottom:8px">Send Us a Message</div>
+          <div style="font-size:0.88rem;color:var(--text-muted)">Fill out the form below and we'll get back to you within 24 hours.</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Alex">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Johnson">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="alex@company.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone (optional)</label>
+            <input type="tel" class="form-input" placeholder="+1 (555) 000-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company Name</label>
+          <input type="text" class="form-input" placeholder="Your company">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Interested In</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select a service...</option>
+            <option>SEO Marketing</option>
+            <option>Paid Advertising</option>
+            <option>Content Strategy</option>
+            <option>Social Media</option>
+            <option>Email Marketing</option>
+            <option>Brand Identity</option>
+            <option>Full-Service Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Monthly Budget</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select budget range...</option>
+            <option>Under $1,000/mo</option>
+            <option>$1,000 – $3,000/mo</option>
+            <option>$3,000 – $7,000/mo</option>
+            <option>$7,000 – $15,000/mo</option>
+            <option>$15,000+/mo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell Us About Your Project</label>
+          <textarea class="form-textarea" placeholder="What are your goals? What challenges are you facing? The more detail, the better..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleSubmit(this)">Send Message →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark FAQ section -->
+  <div class="dark-section">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div style="text-align:center;margin-bottom:60px">
+        <div class="section-label" style="justify-content:center">FAQ</div>
+        <h2 class="section-title white center">Common Questions<br>We Get Asked</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto">
+        <div style="background:var(--dark2);border:1px solid var(--border-dark);border-radius:var(--radius);padding:32px">
+          <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:12px">How long until we see results?</div>
+          <div style="font-size:0.87rem;color:var(--gray);line-height:1.7">SEO takes 3-6 months for significant results. Paid media can show results within weeks. We'll set clear milestones from day one.</div>
+        </div>
+        <div style="background:var(--dark2);border:1px solid var(--border-dark);border-radius:var(--radius);padding:32px">
+          <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:12px">Do you require long-term contracts?</div>
+          <div style="font-size:0.87rem;color:var(--gray);line-height:1.7">We offer month-to-month agreements. We believe our results speak for themselves — we've never needed to lock clients in.</div>
+        </div>
+        <div style="background:var(--dark2);border:1px solid var(--border-dark);border-radius:var(--radius);padding:32px">
+          <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:12px">Who will be working on my account?</div>
+          <div style="font-size:0.87rem;color:var(--gray);line-height:1.7">Senior specialists lead every account. You'll have a dedicated account manager as your single point of contact throughout.</div>
+        </div>
+        <div style="background:var(--dark2);border:1px solid var(--border-dark);border-radius:var(--radius);padding:32px">
+          <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:12px">What industries do you specialize in?</div>
+          <div style="font-size:0.87rem;color:var(--gray);line-height:1.7">SaaS, e-commerce, B2B, finance, education, and professional services. We work across industries with equal success.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><a href="#" class="nav-logo" onclick="navigate('home');return false">Pix<span>antra</span></a><p class="footer-desc">Performance-driven digital marketing agency helping ambitious brands achieve extraordinary growth.</p></div>
+        <div><div class="footer-col-title">Pages</div><div class="footer-links"><a href="#" onclick="navigate('home');return false">Home</a><a href="#" onclick="navigate('about');return false">About</a><a href="#" onclick="navigate('services');return false">Services</a><a href="#" onclick="navigate('why');return false">Why Us</a></div></div>
+        <div><div class="footer-col-title">Work</div><div class="footer-links"><a href="#" onclick="navigate('case-study');return false">Case Studies</a><a href="#" onclick="navigate('pricing');return false">Pricing</a><a href="#" onclick="navigate('contact');return false">Contact</a></div></div>
+        <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="#">hello@pixantra.com</a><a href="#">+1 (555) 234-5678</a><a href="#">New York, NY</a></div></div>
+      </div>
+      <div class="footer-bottom"><div class="footer-copy">© 2025 <span>Pixantra</span>. All rights reserved.</div><div class="footer-socials"><a href="#" class="social-btn">X</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">ig</a><a href="#" class="social-btn">yt</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+// ── Cursor ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+  ring.style.left = mx + 'px'; ring.style.top = my + 'px';
+});
+document.querySelectorAll('a,button,.service-card,.case-card,.why-feat,.team-card,.pricing-card,.case-filter,.toggle-track').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform = 'translate(-50%,-50%) scale(1.8)'; ring.style.width = '56px'; ring.style.height = '56px'; cur.style.background = 'var(--blue-light)'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.width = '36px'; ring.style.height = '36px'; cur.style.background = 'var(--blue)'; });
+});
+
+// ── Scroll progress ──
+window.addEventListener('scroll', () => {
+  const p = document.getElementById('scroll-progress');
+  const s = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  p.style.width = s + '%';
+});
+
+// ── SPA Navigation ──
+let current = 'home';
+function navigate(page) {
+  if (current === page) { window.scrollTo({top:0, behavior:'smooth'}); return; }
+  document.getElementById('page-' + current).classList.remove('active');
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  current = page;
+  window.scrollTo({top: 0, behavior: 'instant'});
+  ScrollTrigger.refresh();
+  initPageAnimations(page);
+}
+
+// ── Mobile menu ──
+function toggleMobileMenu() {
+  const m = document.getElementById('mobile-menu');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').style.display = 'none';
+}
+
+// ── Billing Toggle ──
+let isYearly = false;
+function toggleBilling() {
+  isYearly = !isYearly;
+  const track = document.getElementById('billing-toggle');
+  track.classList.toggle('yearly', isYearly);
+  document.getElementById('monthly-label').classList.toggle('active', !isYearly);
+  document.getElementById('yearly-label').classList.toggle('active', isYearly);
+  document.querySelectorAll('.price-val').forEach(el => {
+    const v = isYearly ? el.dataset.yearly : el.dataset.monthly;
+    const n = parseInt(v);
+    el.textContent = n.toLocaleString();
+  });
+}
+
+// ── Case filter ──
+function filterCases(btn, cat) {
+  document.querySelectorAll('.case-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#page-case-study .case-card').forEach(c => {
+    const show = cat === 'all' || c.dataset.cat === cat;
+    c.style.display = show ? 'block' : 'none';
+    if (show) gsap.fromTo(c, {opacity:0,y:20},{opacity:1,y:0,duration:0.4});
+  });
+}
+
+// ── Form submit ──
+function handleSubmit(btn) {
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✓ Message Sent! We\'ll be in touch within 24 hours.';
+    btn.style.background = '#10b981';
+  }, 1500);
+}
+
+// ── Counter animation ──
+function animateCounters() {
+  const targets = [{id:'stat1',end:200},{id:'stat2',end:98},{id:'stat3',end:450},{id:'stat4',end:7}];
+  targets.forEach(t => {
+    const el = document.getElementById(t.id);
+    if (el) gsap.to({v:0},{v:t.end,duration:2.5,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)}});
+  });
+  const stats = document.querySelectorAll('.count-stat');
+  const ends = [72,68,5,97];
+  stats.forEach((el,i) => {
+    gsap.to({v:0},{v:ends[i],duration:2.5,ease:'power2.out',delay:i*0.15,onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)}});
+  });
+}
+
+// ── GSAP Animations ──
+function initPageAnimations(page) {
+  setTimeout(() => {
+    if (page === 'home') initHome();
+    else initGenericPage();
+  }, 50);
+}
+
+function initHome() {
+  // Hero entrance
+  const tl = gsap.timeline();
+  tl.fromTo('.hero-badge', {opacity:0,y:20}, {opacity:1,y:0,duration:0.6,ease:'power3.out'})
+    .fromTo('.hero-title .line', {opacity:0,y:40}, {opacity:1,y:0,duration:0.8,stagger:0.15,ease:'power3.out'}, '-=0.2')
+    .fromTo('.hero-sub', {opacity:0,y:20}, {opacity:1,y:0,duration:0.6,ease:'power3.out'}, '-=0.3')
+    .fromTo('.hero-actions', {opacity:0,y:20}, {opacity:1,y:0,duration:0.6,ease:'power3.out'}, '-=0.2')
+    .fromTo('.hero-stats>div', {opacity:0,y:20}, {opacity:1,y:0,duration:0.5,stagger:0.1,ease:'power3.out'}, '-=0.1')
+    .call(animateCounters, [], '-=0.5');
+
+  // Scroll triggers
+  ScrollTrigger.getAll().forEach(t => t.kill());
+  
+  document.querySelectorAll('#page-home .reveal').forEach(el => {
+    gsap.fromTo(el, {opacity:0,y:40}, {
+      opacity:1,y:0,duration:0.8,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none none'}
+    });
+  });
+
+  // Metrics bars
+  document.querySelectorAll('.why-metric-fill').forEach(bar => {
+    ScrollTrigger.create({
+      trigger: bar,
+      start: 'top 85%',
+      onEnter: () => gsap.to(bar, {width:bar.dataset.width,duration:1.5,ease:'power3.out'})
+    });
+  });
+}
+
+function initGenericPage() {
+  ScrollTrigger.getAll().forEach(t => t.kill());
+  gsap.fromTo('.page-hero-label,.page-hero-title,.page-hero-sub,.case-hero-title', {opacity:0,y:30}, {opacity:1,y:0,duration:0.8,stagger:0.15,ease:'power3.out'});
+  document.querySelectorAll('.reveal').forEach(el => {
+    gsap.fromTo(el, {opacity:0,y:40}, {
+      opacity:1,y:0,duration:0.8,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none none'}
+    });
+  });
+  document.querySelectorAll('.why-metric-fill').forEach(bar => {
+    ScrollTrigger.create({
+      trigger:bar, start:'top 85%',
+      onEnter:()=>gsap.to(bar,{width:bar.dataset.width,duration:1.5,ease:'power3.out'})
+    });
+  });
+}
+
+// Nav hide on scroll
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const s = window.scrollY;
+  const nav = document.getElementById('main-nav');
+  if(s > lastScroll && s > 100) nav.style.transform = 'translateX(-50%) translateY(-120px)';
+  else nav.style.transform = 'translateX(-50%) translateY(0)';
+  nav.style.transition = 'transform 0.4s ease';
+  lastScroll = s;
+});
+
+// ── Boot ──
+initHome();
+</script>
+</body>
+</html>
